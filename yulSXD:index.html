@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f7">
+<title>Little Charge — EV Charging Calculator</title>
+<style>
+:root{--ink:#514b62;--muted:#8d879b;--pink:#f7cbd8;--pink2:#fff0f4;--lav:#e8e0fb;--mint:#dff3e9;--cream:#fffaf0;--line:#eee7f0;--white:#fff;--shadow:0 12px 34px #b8a8c51c}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff6f7,#f8f5ff 55%,#f1fbf7);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:28px 16px 50px}
+.wrap{max-width:960px;margin:auto}.hero{text-align:center;margin:10px 0 26px}.sparkle{font-size:26px}.hero h1{font-size:clamp(28px,5vw,42px);margin:8px 0 5px;letter-spacing:-1.5px}.hero p{color:var(--muted);margin:0;font-size:14px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:#ffffffd9;border:1px solid #fff;border-radius:25px;padding:23px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
+.panel h2{font-size:18px;margin:0 0 18px;display:flex;align-items:center;gap:9px}.pill{font-size:11px;background:var(--pink2);padding:5px 9px;border-radius:20px;color:#a56c81;font-weight:700}
+label{display:block;font-size:12px;font-weight:700;color:#777084;margin:14px 0 7px}
+input,select{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;background:#fffdfd;color:var(--ink);font:inherit;outline:none;transition:.2s}
+input:focus,select:focus{border-color:#d8b8ed;box-shadow:0 0 0 3px #eadcf766}
+input::placeholder{color:#c2bdc9}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:13px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-1px);filter:brightness(.99)}button:active{transform:translateY(0)}
+.primary{background:#e9dffb;color:#65527f}.pinkbtn{background:#f9dce5;color:#86576a}.soft{background:#f5f1f8;color:#777084}.danger{background:#fff0f0;color:#b56d75;padding:7px 10px;font-size:12px}
+.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.actions button{flex:1}
+.profile-list{display:flex;flex-direction:column;gap:8px;margin-top:13px}.profile{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fcf9ff;border:1px solid #f0eaf5;border-radius:14px;padding:10px 12px}.profile strong{font-size:13px}.profile small{display:block;color:var(--muted);margin-top:3px}.profile-actions{display:flex;gap:6px;align-items:center}.mini{padding:7px 9px;font-size:12px;background:#eee8fa;color:#6e6084}
+.result{grid-column:1/-1;background:linear-gradient(120deg,#fff,#fff8fb 55%,#f7f4ff);position:relative;overflow:hidden}.result:after{content:"✦";position:absolute;right:28px;top:18px;font-size:64px;color:#f3dce8;opacity:.65;pointer-events:none}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.result-top h2{margin:0}.bigtime{font-size:clamp(30px,6vw,48px);font-weight:850;letter-spacing:-1.5px;margin:14px 0 3px;color:#806a9d}.sub{font-size:13px;color:var(--muted)}
+.meter{height:13px;background:#f0eaf3;border-radius:20px;overflow:hidden;margin:19px 0 9px}.fill{height:100%;width:0;background:linear-gradient(90deg,#f4c8d8,#cdbcf2,#b9e5d2);border-radius:20px;transition:width .4s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffffc9;border:1px solid #f2eaf1;border-radius:15px;padding:12px}.stat span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.stat strong{font-size:15px}
+.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:14px 0 0}.empty{font-size:12px;color:#aaa3b2;text-align:center;padding:12px}
+footer{text-align:center;color:#aaa1b1;font-size:11px;margin:20px 0 0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.result{grid-column:auto}.panel{padding:19px}.stats{grid-template-columns:1fr 1fr}.hero{margin-top:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="sparkle">🔋 ✨ 🌷</div>
+    <h1>Little Charge</h1>
+    <p>Một góc nhỏ xinh để tính giờ xe điện sạc đầy ♡</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>🚗 Hồ sơ xe <span class="pill">Lưu trên thiết bị</span></h2>
+      <label for="profileSelect">Chọn xe</label>
+      <select id="profileSelect"><option value="">— Chọn hồ sơ xe —</option></select>
+      <div class="row">
+        <div><label for="vehicleName">Tên xe</label><input id="vehicleName" placeholder="Ví dụ: Xe màu kem"></div>
+        <div><label for="chargeRate">Tốc độ sạc (% / giờ)</label><input id="chargeRate" type="number" min="0.1" step="0.1" placeholder="Ví dụ: 10"></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="saveProfile">＋ Lưu hồ sơ xe</button>
+        <button class="soft" id="newProfile">Làm mới</button>
+      </div>
+      <div class="profile-list" id="profileList"></div>
+      <p class="hint">Mỗi hồ sơ có một ID riêng và được lưu trong trình duyệt này. Bạn có thể chọn lại xe ở những lần sử dụng sau.</p>
+    </section>
+
+    <section class="panel">
+      <h2>⏰ Phiên sạc hiện tại</h2>
+      <label for="startPercent">Pin lúc bắt đầu sạc (%)</label>
+      <input id="startPercent" type="number" min="0" max="100" step="1" value="25" placeholder="Ví dụ: 25">
+      <label for="startTime">Thời gian bắt đầu sạc</label>
+      <input id="startTime" type="datetime-local">
+      <div class="actions">
+        <button class="pinkbtn" id="calculate">Tính giờ sạc đầy ✨</button>
+        <button class="soft" id="setNow">Dùng giờ hiện tại</button>
+      </div>
+      <p class="hint">Thời gian được ước tính theo tốc độ sạc cố định (% pin mỗi giờ), chưa tính giảm tốc ở giai đoạn pin gần đầy.</p>
+    </section>
+
+    <section class="panel result">
+      <div class="result-top"><h2>🌸 Dự kiến hoàn thành</h2><span class="pill" id="status">Đang chờ tính toán</span></div>
+      <div class="bigtime" id="finishTime">--:--</div>
+      <div class="sub" id="finishDate">Chọn xe và nhập thông tin phiên sạc nhé.</div>
+      <div class="meter"><div class="fill" id="fill"></div></div>
+      <div class="sub" id="progressText">0% → 100%</div>
+      <div class="stats">
+        <div class="stat"><span>Thời gian cần sạc</span><strong id="duration">—</strong></div>
+        <div class="stat"><span>Pin cần nạp thêm</span><strong id="remaining">—</strong></div>
+        <div class="stat"><span>Tốc độ sạc</span><strong id="rateText">—</strong></div>
+      </div>
+    </section>
+  </main>
+  <footer>Made with ♡ for your little electric ride</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const STORAGE_KEY = 'little-charge-profiles-v1';
+let profiles = [];
+let activeId = '';
+
+function loadProfiles(){
+  try { profiles = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch(e){ profiles = []; }
+  renderProfiles();
+}
+function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles)); }
+function makeId(){ return 'EV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase(); }
+function renderProfiles(){
+  const select = $('profileSelect'), list = $('profileList');
+  select.innerHTML = '<option value="">— Chọn hồ sơ xe —</option>';
+  profiles.forEach(p=>{
+    const opt=document.createElement('option'); opt.value=p.id; opt.textContent=p.name+' · '+p.rate+'%/giờ'; select.appendChild(opt);
+  });
+  select.value = activeId;
+  list.innerHTML = '';
+  if(!profiles.length){ list.innerHTML='<div class="empty">Chưa có hồ sơ xe nào. Tạo hồ sơ đầu tiên nhé! 🌱</div>'; return; }
+  profiles.forEach(p=>{
+    const el=document.createElement('div'); el.className='profile';
+    const info=document.createElement('div');
+    const name=document.createElement('strong'); name.textContent=p.name;
+    const meta=document.createElement('small'); meta.textContent=p.rate+'% pin / giờ · ID: '+p.id;
+    info.append(name,meta);
+    const buttons=document.createElement('div'); buttons.className='profile-actions';
+    const use=document.createElement('button'); use.className='mini'; use.textContent='Chọn'; use.onclick=()=>selectProfile(p.id);
+    const del=document.createElement('button'); del.className='danger'; del.textContent='Xóa'; del.onclick=()=>deleteProfile(p.id);
+    buttons.append(use,del); el.append(info,buttons); list.append(el);
+  });
+}
+function selectProfile(id){
+  const p=profiles.find(x=>x.id===id); if(!p)return;
+  activeId=id; $('profileSelect').value=id; $('vehicleName').value=p.name; $('chargeRate').value=p.rate;
+  renderProfiles();
+}
+function deleteProfile(id){
+  const p=profiles.find(x=>x.id===id);
+  if(!p || !confirm('Xóa hồ sơ "'+p.name+'"?'))return;
+  profiles=profiles.filter(x=>x.id!==id); if(activeId===id)activeId='';
+  persist(); renderProfiles(); clearResult();
+}
+$('profileSelect').addEventListener('change',e=>{if(e.target.value)selectProfile(e.target.value);else{activeId='';$('vehicleName').value='';$('chargeRate').value='';}});
+$('saveProfile').onclick=()=>{
+  const name=$('vehicleName').value.trim(), rate=Number($('chargeRate').value);
+  if(!name || !Number.isFinite(rate) || rate<=0){alert('Hãy nhập tên xe và tốc độ sạc lớn hơn 0 nhé.');return;}
+  if(activeId && profiles.some(p=>p.id===activeId)){
+    const p=profiles.find(p=>p.id===activeId); p.name=name; p.rate=rate;
+  }else{
+    const p={id:makeId(),name,rate}; profiles.push(p); activeId=p.id;
+  }
+  persist(); renderProfiles(); $('profileSelect').value=activeId;
+  $('status').textContent='Đã lưu hồ sơ ♡';
+};
+$('newProfile').onclick=()=>{activeId='';$('profileSelect').value='';$('vehicleName').value='';$('chargeRate').value='';};
+function setNow(){
+  const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+  $('startTime').value=d.toISOString().slice(0,16);
+}
+function clearResult(){
+  $('finishTime').textContent='--:--';$('finishDate').textContent='Chọn xe và nhập thông tin phiên sạc nhé.';
+  $('duration').textContent='—';$('remaining').textContent='—';$('rateText').textContent='—';$('fill').style.width='0%';$('progressText').textContent='0% → 100%';$('status').textContent='Đang chờ tính toán';
+}
+function calculate(){
+  const p=profiles.find(x=>x.id===activeId);
+  const start=Number($('startPercent').value), raw=$('startTime').value;
+  if(!p){alert('Bạn hãy chọn hoặc lưu hồ sơ xe trước nhé.');return;}
+  if(!Number.isFinite(start)||start<0||start>=100){alert('Phần trăm pin bắt đầu phải từ 0 đến dưới 100%.');return;}
+  if(!raw){alert('Bạn hãy nhập thời gian bắt đầu sạc.');return;}
+  const startDate=new Date(raw);
+  if(Number.isNaN(startDate.getTime())){alert('Thời gian bắt đầu không hợp lệ.');return;}
+  const remaining=100-start, hours=remaining/p.rate, finish=new Date(startDate.getTime()+hours*3600000);
+  const mins=Math.round(hours*60), h=Math.floor(mins/60), m=mins%60;
+  $('finishTime').textContent=finish.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  $('finishDate').textContent=finish.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+  $('duration').textContent=(h?h+' giờ ':'')+m+' phút';
+  $('remaining').textContent=remaining+'%';
+  $('rateText').textContent=p.rate+'% / giờ';
+  $('fill').style.width=start+'%'; $('progressText').textContent=start+'% → 100%';
+  $('status').textContent='Đã tính xong ✨';
+}
+$('calculate').onclick=calculate;
+$('setNow').onclick=setNow;
+setNow(); loadProfiles();
+</script>
+</body>
+</html>
