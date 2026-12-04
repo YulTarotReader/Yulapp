@@ -1,174 +1,56 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff5f7">
-<title>Little Charge — EV Charging Calculator</title>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff6f8"><title>Yul's Little Dashboard</title>
 <style>
-:root{--ink:#514b62;--muted:#8d879b;--pink:#f7cbd8;--pink2:#fff0f4;--lav:#e8e0fb;--mint:#dff3e9;--cream:#fffaf0;--line:#eee7f0;--white:#fff;--shadow:0 12px 34px #b8a8c51c}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff6f7,#f8f5ff 55%,#f1fbf7);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:28px 16px 50px}
-.wrap{max-width:960px;margin:auto}.hero{text-align:center;margin:10px 0 26px}.sparkle{font-size:26px}.hero h1{font-size:clamp(28px,5vw,42px);margin:8px 0 5px;letter-spacing:-1.5px}.hero p{color:var(--muted);margin:0;font-size:14px}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:#ffffffd9;border:1px solid #fff;border-radius:25px;padding:23px;box-shadow:var(--shadow);backdrop-filter:blur(8px)}
-.panel h2{font-size:18px;margin:0 0 18px;display:flex;align-items:center;gap:9px}.pill{font-size:11px;background:var(--pink2);padding:5px 9px;border-radius:20px;color:#a56c81;font-weight:700}
-label{display:block;font-size:12px;font-weight:700;color:#777084;margin:14px 0 7px}
-input,select{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;background:#fffdfd;color:var(--ink);font:inherit;outline:none;transition:.2s}
-input:focus,select:focus{border-color:#d8b8ed;box-shadow:0 0 0 3px #eadcf766}
-input::placeholder{color:#c2bdc9}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:13px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}
-button:hover{transform:translateY(-1px);filter:brightness(.99)}button:active{transform:translateY(0)}
-.primary{background:#e9dffb;color:#65527f}.pinkbtn{background:#f9dce5;color:#86576a}.soft{background:#f5f1f8;color:#777084}.danger{background:#fff0f0;color:#b56d75;padding:7px 10px;font-size:12px}
-.actions{display:flex;gap:9px;margin-top:15px;flex-wrap:wrap}.actions button{flex:1}
-.profile-list{display:flex;flex-direction:column;gap:8px;margin-top:13px}.profile{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fcf9ff;border:1px solid #f0eaf5;border-radius:14px;padding:10px 12px}.profile strong{font-size:13px}.profile small{display:block;color:var(--muted);margin-top:3px}.profile-actions{display:flex;gap:6px;align-items:center}.mini{padding:7px 9px;font-size:12px;background:#eee8fa;color:#6e6084}
-.result{grid-column:1/-1;background:linear-gradient(120deg,#fff,#fff8fb 55%,#f7f4ff);position:relative;overflow:hidden}.result:after{content:"✦";position:absolute;right:28px;top:18px;font-size:64px;color:#f3dce8;opacity:.65;pointer-events:none}
-.result-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.result-top h2{margin:0}.bigtime{font-size:clamp(30px,6vw,48px);font-weight:850;letter-spacing:-1.5px;margin:14px 0 3px;color:#806a9d}.sub{font-size:13px;color:var(--muted)}
-.meter{height:13px;background:#f0eaf3;border-radius:20px;overflow:hidden;margin:19px 0 9px}.fill{height:100%;width:0;background:linear-gradient(90deg,#f4c8d8,#cdbcf2,#b9e5d2);border-radius:20px;transition:width .4s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#ffffffc9;border:1px solid #f2eaf1;border-radius:15px;padding:12px}.stat span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.stat strong{font-size:15px}
-.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:14px 0 0}.empty{font-size:12px;color:#aaa3b2;text-align:center;padding:12px}
-footer{text-align:center;color:#aaa1b1;font-size:11px;margin:20px 0 0}
-@media(max-width:700px){.layout{grid-template-columns:1fr}.result{grid-column:auto}.panel{padding:19px}.stats{grid-template-columns:1fr 1fr}.hero{margin-top:0}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="hero">
-    <div class="sparkle">🔋 ✨ 🌷</div>
-    <h1>Little Charge</h1>
-    <p>Một góc nhỏ xinh để tính giờ xe điện sạc đầy ♡</p>
-  </header>
+:root{--ink:#514b62;--muted:#91899e;--line:#eee7f1;--shadow:0 12px 34px #b8a8c51c}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff7f8,#f8f5ff 52%,#f0faf5);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh;padding:22px 16px 48px}.wrap{max-width:1240px;margin:auto}.hero{text-align:center;margin:5px 0 20px}.hero .icons{font-size:24px}.hero h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1.2px;margin:6px 0 3px}.hero p{font-size:13px;color:var(--muted);margin:0}.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 22px}.nav button{background:#ffffffb8;border:1px solid #fff;color:#777084;padding:10px 15px;border-radius:14px;font-size:13px}.nav button.active{background:#e9e0f8;color:#67557f;border-color:#e9e0f8}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;align-items:start}.panel{background:#ffffffdf;border:1px solid #fff;border-radius:23px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:17px;margin:0 0 15px;display:flex;align-items:center;gap:8px}.panel h3{font-size:13px;margin:18px 0 8px;color:#777084}.tag{font-size:10px;background:#fff1f5;padding:5px 8px;border-radius:20px;color:#a56c81;font-weight:800}label{display:block;font-size:11px;font-weight:750;color:#7e778c;margin:12px 0 6px}input,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;background:#fffdfd;color:var(--ink);font:inherit;font-size:13px;outline:none;min-width:0}input:focus,select:focus{border-color:#d8b8ed;box-shadow:0 0 0 3px #eadcf766}input::placeholder{color:#c2bdc9}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}button{border:0;border-radius:12px;padding:10px 13px;font:inherit;font-size:12px;font-weight:750;cursor:pointer;transition:.15s}button:hover{transform:translateY(-1px);filter:brightness(.99)}.primary{background:#e9dffb;color:#65527f}.pinkbtn{background:#f9dce5;color:#86576a}.mintbtn{background:#dff2e8;color:#527866}.soft{background:#f5f1f8;color:#777084}.danger{background:#fff0f0;color:#b56d75;padding:7px 9px;font-size:11px}.actions button{flex:1}.muted{font-size:11px;color:var(--muted);line-height:1.5}.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}.item{background:#fcf9ff;border:1px solid #f0eaf5;border-radius:13px;padding:10px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px}.item strong{font-size:12px}.item small{display:block;color:var(--muted);font-size:10px;margin-top:3px;overflow-wrap:anywhere}.item-actions{display:flex;gap:5px;flex-shrink:0}.mini{padding:7px 9px;font-size:11px;background:#eee8fa;color:#6e6084}.result{background:linear-gradient(120deg,#fff,#fff8fb 55%,#f7f4ff);border-radius:17px;padding:15px;margin-top:14px}.result .big{font-size:clamp(27px,4vw,38px);font-weight:850;letter-spacing:-1px;color:#806a9d;margin:8px 0 2px}.sub{font-size:11px;color:var(--muted)}.meter{height:10px;background:#f0eaf3;border-radius:20px;overflow:hidden;margin:14px 0 7px}.fill{height:100%;width:0;background:linear-gradient(90deg,#f4c8d8,#cdbcf2,#b9e5d2);border-radius:20px;transition:width .3s}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}.stat{background:#ffffffc9;border:1px solid #f2eaf1;border-radius:12px;padding:10px}.stat span{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.stat strong{font-size:12px;overflow-wrap:anywhere}.money-total{font-size:26px;font-weight:850;color:#668d78;letter-spacing:-.6px;margin:4px 0}.asset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.asset{background:#f1faf5;border:1px solid #e6f2ea;border-radius:14px;padding:11px}.asset span{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}.asset strong{font-size:14px;overflow-wrap:anywhere}.debtbox{border-radius:16px;padding:13px;margin-top:12px}.debtbox.owe{background:#fff4f5;border:1px solid #f8e6eb}.debtbox.owed{background:#f2faf5;border:1px solid #e3f1e8}.debt-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.debt-head strong{font-size:13px}.debt-sum{font-size:11px;color:var(--muted);margin-top:5px}.entry{border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px;margin-top:9px}.entry-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.entry-top strong{font-size:12px}.entry-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.entry-fields label{margin-top:9px}.entry-fields input{padding:9px;font-size:12px}.empty{text-align:center;color:#aaa3b2;font-size:11px;padding:10px}.hidden{display:none!important}footer{text-align:center;color:#aaa1b1;font-size:10px;margin:20px 0 0}@media(max-width:760px){.columns{grid-template-columns:1fr}.panel{padding:17px}.nav{justify-content:flex-start}}@media(max-width:390px){.row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="icons">🌷 ✨ 🧸</div><h1>Yul's Little Dashboard</h1><p>Góc nhỏ quản lý sạc xe, tiết kiệm và tài sản của Yul ♡</p></header>
+<nav class="nav"><button class="active" data-target="charging">🔋 Sạc xe</button><button data-target="savings">🌸 Sổ tiết kiệm</button><button data-target="assets">💰 Tổng tài sản</button><button data-target="debts">📒 Thống kê nợ</button></nav>
+<main class="columns">
+<section class="panel" id="charging"><h2>🔋 Tính thời gian sạc <span class="tag">EV</span></h2>
+<label for="profileSelect">Chọn hồ sơ xe</label><select id="profileSelect"><option value="">— Chọn hồ sơ xe —</option></select>
+<div class="row"><div><label for="vehicleName">Tên xe</label><input id="vehicleName" placeholder="Ví dụ: Xe màu kem"></div><div><label for="chargeRate">Tốc độ sạc (% / giờ)</label><input id="chargeRate" type="number" min=".1" step=".1" placeholder="10"></div></div>
+<div class="actions"><button class="primary" id="saveProfile">＋ Lưu hồ sơ xe</button><button class="soft" id="newProfile">Làm mới</button></div><div class="list" id="profileList"></div><hr style="border:0;border-top:1px solid var(--line);margin:17px 0">
+<h3>⏰ Phiên sạc hiện tại</h3><label for="startPercent">Pin lúc bắt đầu sạc (%)</label><input id="startPercent" type="number" min="0" max="100" value="25"><label for="startTime">Thời gian bắt đầu sạc</label><input id="startTime" type="datetime-local"><div class="actions"><button class="pinkbtn" id="calculate">Tính giờ sạc đầy ✨</button><button class="soft" id="setNow">Dùng giờ hiện tại</button></div>
+<div class="result"><span class="tag" id="chargeStatus">Đang chờ tính toán</span><div class="big" id="finishTime">--:--</div><div class="sub" id="finishDate">Chọn xe và nhập thông tin phiên sạc.</div><div class="meter"><div class="fill" id="fill"></div></div><div class="sub" id="progressText">0% → 100%</div><div class="stats"><div class="stat"><span>Thời gian cần sạc</span><strong id="duration">—</strong></div><div class="stat"><span>Pin cần nạp</span><strong id="remaining">—</strong></div><div class="stat"><span>Tốc độ sạc</span><strong id="rateText">—</strong></div></div></div><p class="muted">Hồ sơ xe được lưu riêng trên trình duyệt này. Thời gian sạc giả định tốc độ sạc không đổi.</p></section>
 
-  <main class="layout">
-    <section class="panel">
-      <h2>🚗 Hồ sơ xe <span class="pill">Lưu trên thiết bị</span></h2>
-      <label for="profileSelect">Chọn xe</label>
-      <select id="profileSelect"><option value="">— Chọn hồ sơ xe —</option></select>
-      <div class="row">
-        <div><label for="vehicleName">Tên xe</label><input id="vehicleName" placeholder="Ví dụ: Xe màu kem"></div>
-        <div><label for="chargeRate">Tốc độ sạc (% / giờ)</label><input id="chargeRate" type="number" min="0.1" step="0.1" placeholder="Ví dụ: 10"></div>
-      </div>
-      <div class="actions">
-        <button class="primary" id="saveProfile">＋ Lưu hồ sơ xe</button>
-        <button class="soft" id="newProfile">Làm mới</button>
-      </div>
-      <div class="profile-list" id="profileList"></div>
-      <p class="hint">Mỗi hồ sơ có một ID riêng và được lưu trong trình duyệt này. Bạn có thể chọn lại xe ở những lần sử dụng sau.</p>
-    </section>
+<section class="panel" id="savings"><h2>🌸 Sổ tiết kiệm <span class="tag">Savings</span></h2>
+<div class="row"><div><label for="savingName">Tên sổ</label><input id="savingName" placeholder="Ví dụ: Tiết kiệm 2027"></div><div><label for="savingAmount">Số tiền (₫)</label><input id="savingAmount" type="number" min="0" placeholder="50000000"></div></div>
+<div class="row"><div><label for="savingRate">Lãi suất / năm (%)</label><input id="savingRate" type="number" min="0" step=".01" placeholder="6.5"></div><div><label for="savingDate">Ngày mở sổ</label><input id="savingDate" type="date"></div></div>
+<label for="savingTerm">Kỳ hạn</label><select id="savingTerm"><option value="6">6 tháng</option><option value="12">12 tháng</option></select><div class="actions"><button class="primary" id="addSaving">＋ Thêm sổ tiết kiệm</button></div>
+<div class="result"><div class="sub">TỔNG TIỀN GỐC TRONG CÁC SỔ</div><div class="money-total" id="savingPrincipal">0 ₫</div><div class="stats"><div class="stat"><span>Tổng lãi dự kiến</span><strong id="savingInterest">0 ₫</strong></div><div class="stat"><span>Tổng nhận khi đáo hạn</span><strong id="savingMaturity">0 ₫</strong></div><div class="stat"><span>Số sổ</span><strong id="savingCount">0</strong></div></div></div><div class="list" id="savingList"></div><p class="muted">Lãi dự kiến tính theo lãi đơn: tiền gốc × lãi suất năm × kỳ hạn/12. Chưa tính thuế, phí hoặc quy tắc ngày thực tế của từng ngân hàng.</p></section>
 
-    <section class="panel">
-      <h2>⏰ Phiên sạc hiện tại</h2>
-      <label for="startPercent">Pin lúc bắt đầu sạc (%)</label>
-      <input id="startPercent" type="number" min="0" max="100" step="1" value="25" placeholder="Ví dụ: 25">
-      <label for="startTime">Thời gian bắt đầu sạc</label>
-      <input id="startTime" type="datetime-local">
-      <div class="actions">
-        <button class="pinkbtn" id="calculate">Tính giờ sạc đầy ✨</button>
-        <button class="soft" id="setNow">Dùng giờ hiện tại</button>
-      </div>
-      <p class="hint">Thời gian được ước tính theo tốc độ sạc cố định (% pin mỗi giờ), chưa tính giảm tốc ở giai đoạn pin gần đầy.</p>
-    </section>
+<section class="panel" id="assets"><h2>💰 Tổng tài sản của Yul <span class="tag">Assets</span></h2>
+<label for="cashAssets">Tiền tiết kiệm (₫)</label><input id="cashAssets" type="number" min="0" value="0"><div class="row"><div><label for="goldChi">Vàng (số chỉ)</label><input id="goldChi" type="number" min="0" step=".01" value="0"></div><div><label for="goldPrice">Giá hiện tại / chỉ (₫)</label><input id="goldPrice" type="number" min="0" value="0" placeholder="Ví dụ: 9000000"></div></div>
+<label for="lentAssets">Tiền cho vay / người khác nợ Yul (₫)</label><input id="lentAssets" type="number" min="0" value="0"><div class="result"><div class="sub">TỔNG TÀI SẢN ƯỚC TÍNH</div><div class="money-total" id="totalAssets">0 ₫</div><div class="asset-grid"><div class="asset"><span>Tiền tiết kiệm</span><strong id="cashValue">0 ₫</strong></div><div class="asset"><span>Giá trị vàng</span><strong id="goldValue">0 ₫</strong></div><div class="asset"><span>Tiền cho vay</span><strong id="lentValue">0 ₫</strong></div><div class="asset"><span>Giá trị vàng / chỉ</span><strong id="goldUnitValue">0 ₫</strong></div></div></div><p class="muted">Các khoản ở đây được nhập độc lập. Nếu đã tính tiền gốc trong sổ tiết kiệm vào mục “Tiền tiết kiệm”, không cộng trùng lần nữa.</p></section>
 
-    <section class="panel result">
-      <div class="result-top"><h2>🌸 Dự kiến hoàn thành</h2><span class="pill" id="status">Đang chờ tính toán</span></div>
-      <div class="bigtime" id="finishTime">--:--</div>
-      <div class="sub" id="finishDate">Chọn xe và nhập thông tin phiên sạc nhé.</div>
-      <div class="meter"><div class="fill" id="fill"></div></div>
-      <div class="sub" id="progressText">0% → 100%</div>
-      <div class="stats">
-        <div class="stat"><span>Thời gian cần sạc</span><strong id="duration">—</strong></div>
-        <div class="stat"><span>Pin cần nạp thêm</span><strong id="remaining">—</strong></div>
-        <div class="stat"><span>Tốc độ sạc</span><strong id="rateText">—</strong></div>
-      </div>
-    </section>
-  </main>
-  <footer>Made with ♡ for your little electric ride</footer>
-</div>
+<section class="panel" id="debts"><h2>📒 Thống kê nợ <span class="tag">Debt tracker</span></h2>
+<div class="debtbox owe"><div class="debt-head"><strong>💗 Yul nợ</strong><button class="pinkbtn" id="addOwe">＋ Thêm khoản nợ</button></div><div class="debt-sum">Tổng gốc: <strong id="owePrincipal">0 ₫</strong> · Lãi ước tính / năm: <strong id="oweInterest">0 ₫</strong></div><div id="oweList"></div></div>
+<div class="debtbox owed"><div class="debt-head"><strong>🌿 Nợ Yul</strong><button class="mintbtn" id="addOwed">＋ Thêm khoản nợ</button></div><div class="debt-sum">Tổng gốc: <strong id="owedPrincipal">0 ₫</strong> · Lãi ước tính / năm: <strong id="owedInterest">0 ₫</strong></div><div id="owedList"></div></div>
+<div class="result"><div class="sub">CHÊNH LỆCH NỢ GỐC (Nợ Yul − Yul nợ)</div><div class="money-total" id="netDebt">0 ₫</div><div class="sub" id="netDebtNote">Số dương: người khác nợ Yul nhiều hơn số Yul đang nợ.</div></div><p class="muted">Mỗi khoản nợ có thể thêm tên, số tiền và lãi suất năm. Lãi năm là ước tính theo lãi đơn.</p></section>
+</main><footer>Made with ♡ for Yul · Dữ liệu lưu cục bộ trên thiết bị</footer></div>
 <script>
-const $ = id => document.getElementById(id);
-const STORAGE_KEY = 'little-charge-profiles-v1';
-let profiles = [];
-let activeId = '';
-
-function loadProfiles(){
-  try { profiles = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-  catch(e){ profiles = []; }
-  renderProfiles();
-}
-function persist(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles)); }
-function makeId(){ return 'EV-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,6).toUpperCase(); }
-function renderProfiles(){
-  const select = $('profileSelect'), list = $('profileList');
-  select.innerHTML = '<option value="">— Chọn hồ sơ xe —</option>';
-  profiles.forEach(p=>{
-    const opt=document.createElement('option'); opt.value=p.id; opt.textContent=p.name+' · '+p.rate+'%/giờ'; select.appendChild(opt);
-  });
-  select.value = activeId;
-  list.innerHTML = '';
-  if(!profiles.length){ list.innerHTML='<div class="empty">Chưa có hồ sơ xe nào. Tạo hồ sơ đầu tiên nhé! 🌱</div>'; return; }
-  profiles.forEach(p=>{
-    const el=document.createElement('div'); el.className='profile';
-    const info=document.createElement('div');
-    const name=document.createElement('strong'); name.textContent=p.name;
-    const meta=document.createElement('small'); meta.textContent=p.rate+'% pin / giờ · ID: '+p.id;
-    info.append(name,meta);
-    const buttons=document.createElement('div'); buttons.className='profile-actions';
-    const use=document.createElement('button'); use.className='mini'; use.textContent='Chọn'; use.onclick=()=>selectProfile(p.id);
-    const del=document.createElement('button'); del.className='danger'; del.textContent='Xóa'; del.onclick=()=>deleteProfile(p.id);
-    buttons.append(use,del); el.append(info,buttons); list.append(el);
-  });
-}
-function selectProfile(id){
-  const p=profiles.find(x=>x.id===id); if(!p)return;
-  activeId=id; $('profileSelect').value=id; $('vehicleName').value=p.name; $('chargeRate').value=p.rate;
-  renderProfiles();
-}
-function deleteProfile(id){
-  const p=profiles.find(x=>x.id===id);
-  if(!p || !confirm('Xóa hồ sơ "'+p.name+'"?'))return;
-  profiles=profiles.filter(x=>x.id!==id); if(activeId===id)activeId='';
-  persist(); renderProfiles(); clearResult();
-}
-$('profileSelect').addEventListener('change',e=>{if(e.target.value)selectProfile(e.target.value);else{activeId='';$('vehicleName').value='';$('chargeRate').value='';}});
-$('saveProfile').onclick=()=>{
-  const name=$('vehicleName').value.trim(), rate=Number($('chargeRate').value);
-  if(!name || !Number.isFinite(rate) || rate<=0){alert('Hãy nhập tên xe và tốc độ sạc lớn hơn 0 nhé.');return;}
-  if(activeId && profiles.some(p=>p.id===activeId)){
-    const p=profiles.find(p=>p.id===activeId); p.name=name; p.rate=rate;
-  }else{
-    const p={id:makeId(),name,rate}; profiles.push(p); activeId=p.id;
-  }
-  persist(); renderProfiles(); $('profileSelect').value=activeId;
-  $('status').textContent='Đã lưu hồ sơ ♡';
-};
-$('newProfile').onclick=()=>{activeId='';$('profileSelect').value='';$('vehicleName').value='';$('chargeRate').value='';};
-function setNow(){
-  const d=new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-  $('startTime').value=d.toISOString().slice(0,16);
-}
-function clearResult(){
-  $('finishTime').textContent='--:--';$('finishDate').textContent='Chọn xe và nhập thông tin phiên sạc nhé.';
-  $('duration').textContent='—';$('remaining').textContent='—';$('rateText').textContent='—';$('fill').style.width='0%';$('progressText').textContent='0% → 100%';$('status').textContent='Đang chờ tính toán';
-}
-function calculate(){
-  const p=profiles.find(x=>x.id===activeId);
-  const start=Number($('startPercent').value), raw=$('startTime').value;
-  if(!p){alert('Bạn hãy chọn hoặc lưu hồ sơ xe trước nhé.');return;}
-  if(!Number.isFinite(start)||start<0||start>=100){alert('Phần trăm pin bắt đầu phải từ 0 đến dưới 100%.');return;}
-  if(!raw){alert('Bạn hãy nhập thời gian bắt đầu sạc.');return;}
-  const startDate=new Date(raw);
-  if(Number.isNaN(startDate.getTime())){alert('Thời gian bắt đầu không hợp lệ.');return;}
-  const remaining=100-start, hours=remaining/p.rate, finish=new Date(startDate.getTime()+hours*3600000);
-  const mins=Math.round(hours*60), h=Math.floor(mins/60), m=mins%60;
-  $('finishTime').textContent=finish.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
-  $('finishDate').textContent=finish.toLocaleDateString('vi-VN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-  $('duration').textContent=(h?h+' giờ ':'')+m+' phút';
-  $('remaining').textContent=remaining+'%';
-  $('rateText').textContent=p.rate+'% / giờ';
-  $('fill').style.width=start+'%'; $('progressText').textContent=start+'% → 100%';
-  $('status').textContent='Đã tính xong ✨';
-}
-$('calculate').onclick=calculate;
-$('setNow').onclick=setNow;
-setNow(); loadProfiles();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id),KEY='yul-little-dashboard-v2',money=n=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(n)||0),num=id=>Math.max(0,Number($(id).value)||0);
+let db={profiles:[],savings:[],owe:[],owed:[],assets:{cash:0,goldChi:0,goldPrice:0,lent:0}},activeId='';
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'{}');db={...db,...x,assets:{...db.assets,...(x.assets||{})}}}catch(e){}renderAll();$('cashAssets').value=db.assets.cash;$('goldChi').value=db.assets.goldChi;$('goldPrice').value=db.assets.goldPrice;$('lentAssets').value=db.assets.lent;renderAssets()}
+function save(){db.assets={cash:num('cashAssets'),goldChi:num('goldChi'),goldPrice:num('goldPrice'),lent:num('lentAssets')};localStorage.setItem(KEY,JSON.stringify(db))}
+function id(p){return p+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase()}
+function addMonths(date,months){let d=new Date(date+'T12:00:00'),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+months);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d}
+function dateFmt(d){return d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function renderProfiles(){let s=$('profileSelect');s.innerHTML='<option value="">— Chọn hồ sơ xe —</option>';db.profiles.forEach(p=>{let o=document.createElement('option');o.value=p.id;o.textContent=p.name+' · '+p.rate+'%/giờ';s.append(o)});s.value=activeId;let l=$('profileList');l.innerHTML='';if(!db.profiles.length){l.innerHTML='<div class="empty">Chưa có hồ sơ xe nào 🌱</div>';return}db.profiles.forEach(p=>{let el=document.createElement('div');el.className='item';let info=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=p.name;small.textContent=p.rate+'% pin/giờ · ID: '+p.id;info.append(strong,small);let a=document.createElement('div');a.className='item-actions';let use=document.createElement('button');use.className='mini';use.textContent='Chọn';use.onclick=()=>selectProfile(p.id);let del=document.createElement('button');del.className='danger';del.textContent='Xóa';del.onclick=()=>{if(confirm('Xóa hồ sơ xe này?')){db.profiles=db.profiles.filter(x=>x.id!==p.id);if(activeId===p.id)activeId='';save();renderProfiles()}};a.append(use,del);el.append(info,a);l.append(el)})}
+function selectProfile(i){let p=db.profiles.find(x=>x.id===i);if(!p){activeId='';return}activeId=i;$('vehicleName').value=p.name;$('chargeRate').value=p.rate;renderProfiles()}
+$('profileSelect').onchange=e=>selectProfile(e.target.value);
+$('saveProfile').onclick=()=>{let name=$('vehicleName').value.trim(),rate=num('chargeRate');if(!name||rate<=0)return alert('Nhập tên xe và tốc độ sạc lớn hơn 0 nhé.');let p=db.profiles.find(x=>x.id===activeId);if(p){p.name=name;p.rate=rate}else{p={id:id('EV'),name,rate};db.profiles.push(p);activeId=p.id}save();renderProfiles()};
+$('newProfile').onclick=()=>{activeId='';$('vehicleName').value='';$('chargeRate').value='';renderProfiles()};
+function setNow(){let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('startTime').value=d.toISOString().slice(0,16)}$('setNow').onclick=setNow;
+$('calculate').onclick=()=>{let p=db.profiles.find(x=>x.id===activeId),start=Number($('startPercent').value),raw=$('startTime').value;if(!p)return alert('Chọn hoặc lưu hồ sơ xe trước nhé.');if(!Number.isFinite(start)||start<0||start>=100)return alert('Pin bắt đầu cần từ 0 đến dưới 100%.');if(!raw)return alert('Nhập thời gian bắt đầu sạc nhé.');let dt=new Date(raw),hrs=(100-start)/p.rate,finish=new Date(dt.getTime()+hrs*3600000),mins=Math.round(hrs*60);$('finishTime').textContent=finish.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});$('finishDate').textContent=dateFmt(finish);$('duration').textContent=Math.floor(mins/60)+' giờ '+mins%60+' phút';$('remaining').textContent=(100-start)+'%';$('rateText').textContent=p.rate+'%/giờ';$('fill').style.width=start+'%';$('progressText').textContent=start+'% → 100%';$('chargeStatus').textContent='Đã tính xong ✨'};
+function renderSavings(){let list=$('savingList');list.innerHTML='';let principal=0,interest=0,maturity=0;db.savings.forEach(s=>{let p=Number(s.amount),i=p*Number(s.rate)/100*Number(s.term)/12,d=addMonths(s.date,Number(s.term));principal+=p;interest+=i;maturity+=p+i;let el=document.createElement('div');el.className='item';let info=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=s.name;small.textContent=money(p)+' · '+s.rate+'%/năm · '+s.term+' tháng · Mở '+dateFmt(new Date(s.date+'T12:00:00'))+' · Đáo hạn '+dateFmt(d)+' · Lãi '+money(i);info.append(strong,small);let del=document.createElement('button');del.className='danger';del.textContent='Xóa';del.onclick=()=>{db.savings=db.savings.filter(x=>x.id!==s.id);save();renderSavings()};el.append(info,del);list.append(el)});if(!db.savings.length)list.innerHTML='<div class="empty">Chưa có sổ tiết kiệm nào 🌷</div>';$('savingPrincipal').textContent=money(principal);$('savingInterest').textContent=money(interest);$('savingMaturity').textContent=money(maturity);$('savingCount').textContent=db.savings.length}
+$('addSaving').onclick=()=>{let name=$('savingName').value.trim(),amount=num('savingAmount'),rate=num('savingRate'),date=$('savingDate').value,term=Number($('savingTerm').value);if(!name||amount<=0||!date)return alert('Nhập tên sổ, số tiền và ngày mở sổ nhé.');db.savings.push({id:id('SV'),name,amount,rate,date,term});save();renderSavings();$('savingName').value='';$('savingAmount').value='';$('savingRate').value=''};
+function renderAssets(){let cash=num('cashAssets'),gold=num('goldChi')*num('goldPrice'),lent=num('lentAssets');$('cashValue').textContent=money(cash);$('goldValue').textContent=money(gold);$('lentValue').textContent=money(lent);$('goldUnitValue').textContent=money(num('goldPrice'));$('totalAssets').textContent=money(cash+gold+lent);save()}['cashAssets','goldChi','goldPrice','lentAssets'].forEach(k=>$(k).addEventListener('input',renderAssets));
+function addDebt(type){db[type].push({id:id(type),name:'',amount:0,rate:0});save();renderDebts()}$('addOwe').onclick=()=>addDebt('owe');$('addOwed').onclick=()=>addDebt('owed');
+function renderDebtType(type){let root=$(type+'List');root.innerHTML='';db[type].forEach((d,idx)=>{let card=document.createElement('div');card.className='entry';let top=document.createElement('div');top.className='entry-top';let title=document.createElement('strong');title.textContent='Khoản '+(idx+1);let del=document.createElement('button');del.className='danger';del.textContent='Xóa';del.onclick=()=>{db[type]=db[type].filter(x=>x.id!==d.id);save();renderDebts()};top.append(title,del);let fields=document.createElement('div');fields.className='entry-fields';[['Tên khoản / người','name','text'],['Số tiền (₫)','amount','number'],['Lãi suất / năm (%)','rate','number']].forEach(([lab,key,kind])=>{let wrap=document.createElement('div'),l=document.createElement('label'),inp=document.createElement('input');l.textContent=lab;inp.type=kind;inp.value=d[key];if(kind==='number'){inp.min=0;inp.step='any'}inp.placeholder=key==='name'?'Ví dụ: Vay bạn A':'0';inp.oninput=()=>{d[key]=kind==='number'?Math.max(0,Number(inp.value)||0):inp.value;save();renderDebtTotals()};wrap.append(l,inp);fields.append(wrap)});let annual=document.createElement('div');annual.className='muted';annual.style.marginTop='8px';annual.textContent='Lãi ước tính mỗi năm: '+money((Number(d.amount)||0)*(Number(d.rate)||0)/100);card.append(top,fields,annual);root.append(card)});if(!db[type].length)root.innerHTML='<div class="empty">Chưa có khoản nào. Có thể thêm nhiều khoản bên trên.</div>'}
+function renderDebtTotals(){['owe','owed'].forEach(t=>{let total=db[t].reduce((a,d)=>a+(Number(d.amount)||0),0),interest=db[t].reduce((a,d)=>a+(Number(d.amount)||0)*(Number(d.rate)||0)/100,0);$(t+'Principal').textContent=money(total);$(t+'Interest').textContent=money(interest);$(t+'List').querySelectorAll('.entry').forEach((el,i)=>{let d=db[t][i],annual=el.querySelector('.muted');if(annual)annual.textContent='Lãi ước tính mỗi năm: '+money((Number(d.amount)||0)*(Number(d.rate)||0)/100)})});let owe=db.owe.reduce((a,d)=>a+(Number(d.amount)||0),0),owed=db.owed.reduce((a,d)=>a+(Number(d.amount)||0),0),net=owed-owe;$('netDebt').textContent=money(net);$('netDebtNote').textContent=net>=0?'Số dương: người khác nợ Yul nhiều hơn số Yul đang nợ.':'Số âm: Yul đang nợ nhiều hơn số người khác nợ Yul.'}
+function renderDebts(){renderDebtType('owe');renderDebtType('owed');renderDebtTotals()}
+function renderAll(){renderProfiles();renderSavings();renderDebts();renderAssets()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.target))});
+setNow();$('savingDate').value=new Date().toISOString().slice(0,10);load();
+</script></body></html>
