@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c3326">
+<title>Yul's Little Dashboard</title>
+<meta name="claude:search" content="Ứng dụng quản lý cá nhân của Yul: sạc xe điện, tiết kiệm, tài sản, nợ và lịch theo dõi thuốc / vi chất có thể tùy chỉnh.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2a2118;--muted:#7a6a55;--paper:rgba(252,246,233,.94);--line:#e6d6b6;--green:#1f3d2c;--green2:#2f6c53;--gold:#c9973c;--gold2:#ecd09a;--red:#a8321f;--rose:#f6e3dc;--mint:#e4efe2;--cream:#fbf3e2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.5 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:#17110b;min-height:100vh;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+body{background:linear-gradient(145deg,#17251d 0%,#263a2c 48%,#171f1a 100%)}
+.intro{align-self:start;position:sticky;top:110px;color:#fff8e8;text-shadow:none}
+.intro-photo{display:block;width:min(100%,360px);aspect-ratio:3/4;max-height:390px;margin:0 0 22px;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(236,208,154,.5);box-shadow:0 16px 36px rgba(0,0,0,.28)}
+.intro-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#18231c}
+.intro h2{color:#fff8e8}
+.intro p{color:#f6e7c8}
+.top{position:sticky;top:0;z-index:20;background:rgba(22,38,28,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,151,60,.4)}
+.top-in{max-width:1240px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--cream);margin-right:auto}
+.brand b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--green);font:700 19px 'Playfair Display',serif;font-style:italic}
+.brand h1{font-size:19px;margin:0;line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--gold2)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:#f1e4c8;font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;border:1px solid transparent;min-height:44px;display:flex;align-items:center}
+.tabs a:hover{background:rgba(255,255,255,.08)}
+.tabs a.on{background:var(--gold);color:var(--green);border-color:var(--gold2)}
+@media(max-width:860px){.top-in{gap:8px}.tabs{width:100%}}
+</style>
+<header class="top"><div class="top-in">
+  <div class="brand"><b>Y</b><div><h1>Yul's Little Dashboard</h1><small>Sạc xe · tiền bạc · sức khỏe của Yul</small></div></div>
+  <nav class="tabs" id="tabs">
+    <a href="#sac-xe" data-v="charging">Sạc xe</a>
+    <a href="#tiet-kiem" data-v="savings">Tiết kiệm</a>
+    <a href="#tai-san" data-v="assets">Tài sản</a>
+    <a href="#no" data-v="debts">Thống kê nợ</a>
+    <a href="#vi-chat" data-v="vichat">Vi chất</a>
+  </nav>
+</div></header>
+
+<style>
+.view{display:none;max-width:1240px;margin:auto;padding:24px 16px 64px;gap:28px}
+.view.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+.intro{align-self:start;position:sticky;top:calc(100vh - 230px);color:#fff8e8;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+.intro h2{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 8px}
+.intro p{margin:0;max-width:420px;font-size:16px;color:#f6e7c8}
+@media(max-width:860px){.view.on{grid-template-columns:minmax(0,1fr)}.intro{position:static;padding-top:30vh}}
+.card{background:var(--paper);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(201,151,60,.4);border-radius:22px;padding:20px;box-shadow:0 20px 44px rgba(10,6,2,.38)}
+.card+.card{margin-top:16px}
+.card h3{font-size:22px;margin:0 0 4px;color:var(--green)}
+.card h4{font-size:14px;margin:18px 0 6px;color:var(--green2)}
+.lead{font-size:13px;color:var(--muted);margin:0 0 6px}
+label{display:block;font-size:13px;font-weight:600;color:#5d4c36;margin:12px 0 5px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7;font-size:16px;min-height:44px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,60,.22)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts .btn{flex:1}
+.btn{border:0;border-radius:12px;padding:10px 14px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer;background:var(--green);color:var(--cream);transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:#2b1d0c}
+.btn.soft{background:#efe3c9;color:#4b3a28}
+.btn.red{background:var(--red);color:#fff3ea}
+.btn.sm{min-height:36px;padding:6px 11px;font-size:13px}
+.btn.del{background:#f5dcd4;color:#8d2b1b;min-height:36px;padding:6px 11px;font-size:13px}
+.btn.del.arm{background:var(--red);color:#fff}
+.board{background:var(--green);color:#f6ead0;border:1px solid var(--gold);border-radius:18px;padding:16px;margin-top:16px;box-shadow:inset 0 0 0 4px rgba(201,151,60,.12)}
+.board .k{font-size:13px;color:var(--gold2)}
+.board .big{font:700 clamp(30px,5vw,42px)/1.1 'Playfair Display',serif;color:#f2c867;margin:6px 0 2px}
+.board .sub{font-size:13px;color:#d9c9a6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stats div{border:1px solid rgba(236,208,154,.35);border-radius:12px;padding:9px 10px;background:rgba(255,255,255,.05)}
+.stats span{display:block;font-size:12px;color:#d1c09c}
+.stats strong{font-size:15px;overflow-wrap:anywhere}
+@media(max-width:420px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.meter{height:12px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:14px 0 6px;display:flex}
+.meter i{display:block;height:100%;transition:width .4s}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.item{background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item strong{font-size:14px}
+.item small{display:block;color:var(--muted);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.item .acts{margin:0;flex:none}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:12px}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+
+/* iPhone / mobile refinement */
+@media (max-width: 860px) {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+  body { min-height: 100vh; min-height: 100svh; padding-bottom: env(safe-area-inset-bottom); }
+  .view.on { grid-template-columns: minmax(0,1fr); gap: 14px; padding: 12px 12px calc(30px + env(safe-area-inset-bottom)); }
+  .intro { position: relative; top: auto; padding: 8px 4px 4px; }
+  .intro h2 { font-size: clamp(30px, 8.5vw, 40px); line-height: 1.08; }
+  .intro p { font-size: 14px; max-width: 34em; }
+  .intro-photo { width: min(100%, 340px); max-height: 340px; margin-bottom: 16px; border-radius: 18px; }
+  .card { padding: 17px; border-radius: 19px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .top { padding-top: env(safe-area-inset-top); }
+  .top-in { padding: 8px 12px; gap: 7px; }
+  .tabs { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 5px; }
+  .tabs a { font-size: 13px; padding: 8px 12px; white-space: nowrap; min-height: 42px; }
+  input, select, textarea { font-size: 16px; min-height: 46px; }
+  .btn { min-height: 46px; }
+}
+@media (min-width: 400px) and (max-width: 500px) {
+  .view.on { padding-left: 15px; padding-right: 15px; }
+  .intro { padding-top: 8px; }
+}
+</style>
+
+<main>
+<!-- SẠC XE -->
+<section class="view" id="v-charging">
+  <div class="intro"><div class="intro-photo"><img src="./img/yul1.jpg" alt="Ảnh minh họa mục Sạc xe" loading="eager"></div><h2>Yul &amp; Bông<br>đi sạc xe</h2><p>Chọn xe, nhập mức pin và giờ cắm sạc để biết khi nào đầy 100%.</p></div>
+  <div>
+    <div class="card">
+      <h3>Tính thời gian sạc</h3>
+      <p class="lead">Hồ sơ xe lưu riêng trên trình duyệt này.</p>
+      <label for="profileSelect">Hồ sơ xe</label>
+      <select id="profileSelect"><option value="">Chọn hồ sơ xe</option></select>
+      <div class="row">
+        <div><label for="vehicleName">Tên xe</label><input id="vehicleName" placeholder="Ví dụ: Vespa xanh"></div>
+        <div><label for="chargeRate">Tốc độ sạc (% / giờ)</label><input id="chargeRate" type="number" min=".1" step=".1" placeholder="10"></div>
+      </div>
+      <div class="acts"><button class="btn" id="saveProfile">Lưu hồ sơ xe</button><button class="btn soft" id="newProfile">Làm mới</button></div>
+      <div class="list" id="profileList"></div>
+      <hr>
+      <h4>Phiên sạc hiện tại</h4>
+      <div class="row">
+        <div><label for="startPercent">Pin lúc bắt đầu (%)</label><input id="startPercent" type="number" min="0" max="100" value="25"></div>
+        <div><label for="startTime">Giờ bắt đầu sạc</label><input id="startTime" type="datetime-local"></div>
+      </div>
+      <div class="acts"><button class="btn gold" id="calculate">Tính giờ sạc đầy</button><button class="btn soft" id="setNow">Dùng giờ hiện tại</button></div>
+      <div class="board">
+        <div class="k" id="chargeStatus">Đang chờ tính toán</div>
+        <div class="big" id="finishTime">--:--</div>
+        <div class="sub" id="finishDate">Chọn xe và nhập thông tin phiên sạc.</div>
+        <div class="meter"><i id="fill" style="width:0;background:linear-gradient(90deg,#7fb08f,#f2c867)"></i></div>
+        <div class="sub" id="progressText">0% → 100%</div>
+        <div class="stats">
+          <div><span>Thời gian cần sạc</span><strong id="duration">—</strong></div>
+          <div><span>Pin cần nạp</span><strong id="remaining">—</strong></div>
+          <div><span>Tốc độ sạc</span><strong id="rateText">—</strong></div>
+        </div>
+      </div>
+      <p class="note">Giả định tốc độ sạc không đổi trong suốt phiên.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIẾT KIỆM -->
+<section class="view" id="v-savings">
+  <div class="intro"><div class="intro-photo"><img src="./img/yul2.jpg" alt="Ảnh minh họa mục Tiết kiệm" loading="lazy"></div><h2>Hũ tiết kiệm<br>của Yul</h2><p>Ghi từng sổ, xem tổng gốc, lãi dự kiến và ngày đáo hạn.</p></div>
+  <div>
+    <div class="card">
+      <h3>Sổ tiết kiệm</h3>
+      <div class="board">
+        <div class="k">Tổng tiền gốc trong các sổ</div>
+        <div class="big" id="savingPrincipal">0 ₫</div>
+        <div class="stats">
+          <div><span>Tổng lãi dự kiến</span><strong id="savingInterest">0 ₫</strong></div>
+          <div><span>Nhận khi đáo hạn</span><strong id="savingMaturity">0 ₫</strong></div>
+          <div><span>Số sổ</span><strong id="savingCount">0</strong></div>
+        </div>
+      </div>
+      <div class="row">
+        <div><label for="savingName">Tên sổ</label><input id="savingName" placeholder="Ví dụ: Tiết kiệm 2027"></div>
+        <div><label for="savingAmount">Số tiền (₫)</label><input id="savingAmount" type="number" min="0" placeholder="50000000"></div>
+      </div>
+      <div class="row">
+        <div><label for="savingRate">Lãi suất / năm (%)</label><input id="savingRate" type="number" min="0" step=".01" placeholder="6.5"></div>
+        <div><label for="savingDate">Ngày mở sổ</label><input id="savingDate" type="date"></div>
+      </div>
+      <label for="savingTerm">Kỳ hạn</label>
+      <select id="savingTerm"><option value="1">1 tháng</option><option value="3">3 tháng</option><option value="6" selected>6 tháng</option><option value="9">9 tháng</option><option value="12">12 tháng</option><option value="24">24 tháng</option></select>
+      <div class="acts"><button class="btn" id="addSaving">Thêm sổ tiết kiệm</button></div>
+      <div class="list" id="savingList"></div>
+      <p class="note">Lãi dự kiến theo lãi đơn: gốc × lãi suất năm × kỳ hạn / 12. Chưa tính thuế, phí hay cách tính ngày của từng ngân hàng.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TÀI SẢN -->
+<section class="view" id="v-assets">
+  <div class="intro"><div class="intro-photo"><img src="./img/yul3.jpg" alt="Ảnh minh họa mục Tài sản" loading="lazy"></div><h2>Tổng quan<br>tài sản</h2><p>Tiền tiết kiệm, vàng và tiền cho vay, trừ đi khoản Yul đang nợ.</p></div>
+  <div>
+    <div class="card">
+      <h3>Tổng tài sản của Yul</h3>
+      <div class="board">
+        <div class="k">Tài sản ròng (tổng tài sản − Yul nợ)</div>
+        <div class="big" id="netWorth">0 ₫</div>
+        <div class="stats">
+          <div><span>Tổng tài sản</span><strong id="totalAssets">0 ₫</strong></div>
+          <div><span>Tổng nợ</span><strong id="assetDebt" style="color:#f3a48f">0 ₫</strong></div>
+          <div><span>Vàng / chỉ</span><strong id="goldUnitValue">0 ₫</strong></div>
+        </div>
+        <div class="meter"><i id="ratioA" style="width:100%;background:#6fae84"></i><i id="ratioD" style="width:0;background:#c9573f"></i></div>
+        <div class="sub" id="ratioText">Tài sản 100% · Nợ 0%</div>
+      </div>
+      <label for="cashAssets">Tiền tiết kiệm (₫)</label>
+      <input id="cashAssets" type="number" min="0" value="0">
+      <div class="acts" style="margin-top:8px"><button class="btn soft sm" id="pullSavings">Lấy tổng gốc từ mục Tiết kiệm</button></div>
+      <div class="row">
+        <div><label for="goldChi">Vàng (số chỉ)</label><input id="goldChi" type="number" min="0" step=".01" value="0"></div>
+        <div><label for="goldPrice">Giá hiện tại / chỉ (₫)</label><input id="goldPrice" type="number" min="0" value="0" placeholder="9000000"></div>
+      </div>
+      <label for="lentAssets">Tiền cho vay / người khác nợ Yul (₫)</label>
+      <input id="lentAssets" type="number" min="0" value="0">
+      <div class="acts" style="margin-top:8px"><button class="btn soft sm" id="pullOwed">Lấy tổng từ mục “Nợ Yul”</button></div>
+      <div class="list">
+        <div class="item"><div><strong>Tiền tiết kiệm</strong></div><strong id="cashValue">0 ₫</strong></div>
+        <div class="item"><div><strong>Giá trị vàng</strong></div><strong id="goldValue">0 ₫</strong></div>
+        <div class="item"><div><strong>Tiền cho vay</strong></div><strong id="lentValue">0 ₫</strong></div>
+      </div>
+      <p class="note">Tổng nợ lấy từ mục Thống kê nợ (phần “Yul nợ”). Nếu tiền trong sổ tiết kiệm đã tính vào “Tiền tiết kiệm” thì đừng cộng thêm lần nữa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NỢ -->
+<style>
+.debtbox{border-radius:16px;padding:14px;margin-top:14px;border:1px solid var(--line)}
+.debtbox.owe{background:var(--rose)}.debtbox.owed{background:var(--mint)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.dh strong{font-size:16px}
+.dsum{font-size:13px;color:#5d4c36;margin-top:4px}
+.entry{background:#fffdf7;border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-top:10px}
+.entry .dh strong{font-size:14px}
+.ef{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.ef label{margin-top:8px}
+@media(max-width:480px){.ef{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ef>div:first-child{grid-column:1/-1}}
+</style>
+<section class="view" id="v-debts">
+  <div class="intro"><div class="intro-photo"><img src="./img/yul4.jpg" alt="Ảnh minh họa mục Thống kê nợ" loading="lazy"></div><h2>Thống kê nợ</h2><p>Ai nợ Yul, Yul nợ ai, lãi mỗi năm bao nhiêu và chênh lệch còn lại.</p></div>
+  <div>
+    <div class="card">
+      <h3>Thống kê nợ</h3>
+      <div class="board">
+        <div class="k">Chênh lệch nợ gốc (Nợ Yul − Yul nợ)</div>
+        <div class="big" id="netDebt">0 ₫</div>
+        <div class="sub" id="netDebtNote">Số dương: người khác nợ Yul nhiều hơn số Yul đang nợ.</div>
+      </div>
+      <div class="debtbox owe">
+        <div class="dh"><strong>Yul nợ</strong><button class="btn red sm" id="addOwe">Thêm khoản nợ</button></div>
+        <div class="dsum">Tổng gốc: <b id="owePrincipal">0 ₫</b> · Lãi ước tính / năm: <b id="oweInterest">0 ₫</b></div>
+        <div id="oweList"></div>
+      </div>
+      <div class="debtbox owed">
+        <div class="dh"><strong>Nợ Yul</strong><button class="btn sm" id="addOwed">Thêm khoản nợ</button></div>
+        <div class="dsum">Tổng gốc: <b id="owedPrincipal">0 ₫</b> · Lãi ước tính / năm: <b id="owedInterest">0 ₫</b></div>
+        <div id="owedList"></div>
+      </div>
+      <p class="note">Lãi năm ước tính theo lãi đơn: số tiền × lãi suất năm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VI CHẤT -->
+<style>
+.cyc{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cyc input{width:auto}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.three div{background:rgba(255,255,255,.06);border:1px solid rgba(236,208,154,.35);border-radius:12px;padding:8px 10px}
+.three span{display:block;font-size:12px;color:#d1c09c}.three strong{font-size:14px}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dnav{display:flex;align-items:center;gap:8px}
+.dnav .btn{width:44px;padding:0;font-size:18px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:#d9eadf;color:#245643}
+.badge.rest{background:#d7e6e2;color:#2a4f48}.badge.pre{background:#efe3c9;color:#634f37}
+.dose{border-radius:14px;padding:12px;margin-top:12px;border:1px solid var(--line)}
+.dose.noon{background:#fbf0d6}.dose.night{background:#f3e1db}
+.dose h5{margin:0;font-size:14px}.dose p{margin:2px 0 8px;font-size:12px;color:var(--muted)}
+.pill{display:flex;gap:12px;align-items:flex-start;background:#fffdf7;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 0;cursor:pointer;font-weight:400;color:var(--ink);font-size:14px}
+.pill input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--green2);flex:none}
+.pill b{display:block}.pill small{display:block;font-size:12px;color:var(--muted)}
+.pill:has(input:checked){border-color:var(--green2);background:#eef5ef}
+.notice{margin-top:10px;padding:10px 12px;border-radius:12px;background:#e4efec;color:#2a4f48;font-size:13px}
+.ftabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0 10px;scrollbar-width:none}
+.ftabs button{flex:none;border:1px solid var(--line);background:#fffaf0;border-radius:99px;padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.ftabs button.on{background:var(--green);color:var(--cream);border-color:var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+.cal button{border:1px solid var(--line);background:#fffaf0;border-radius:11px;padding:5px 2px;min-height:56px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:12px;line-height:1.15}
+.cal button small{font-size:10px;opacity:.8}.cal button em{font-style:normal;font-size:10px;font-weight:600}
+.cal .full{background:var(--green2);border-color:var(--green);color:#fff}
+.cal .part{background:#e3b65c;border-color:#b9822a}
+.cal .miss{background:#f6dcd4;border-color:#e2917f;color:#7f2d1f}
+.cal .rest{background:#e4efec;border-color:#b3cfc8;color:#2a4f48}
+.cal .today{box-shadow:0 0 0 2px var(--gold)}
+.cal .sel{box-shadow:0 0 0 3px var(--ink)}
+.inv{margin-top:12px}.inv .t{display:flex;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
+.bar{height:9px;border-radius:99px;background:#efe3c9;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;border-radius:99px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.two div{background:#fffaf0;border:1px solid var(--line);border-radius:14px;padding:12px}
+.two span{font-size:12px;color:var(--muted)}.two strong{display:block;font:700 26px 'Playfair Display',serif;color:var(--green)}
+.modal{position:fixed;inset:0;background:rgba(15,10,5,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{width:100%;max-width:440px}
+textarea{font-family:ui-monospace,monospace;font-size:13px}
+</style>
+<section class="view" id="v-vichat">
+  <div class="intro"><div class="intro-photo"><img src="./img/yul5.jpg" alt="Ảnh minh họa mục Vi chất" loading="lazy"></div><h2>Tiệm thuốc<br>nhà Yul</h2><p>Lịch Theo dõi lịch uống từng loại vi chất.</p></div>
+  <div>
+    <div class="card">
+      <div class="cyc">
+        <div><h3>Lộ trình 90 – 30</h3><p class="lead">90 ngày uống, 30 ngày nghỉ.</p></div>
+        <div><label for="vcStart" style="margin-top:0">Ngày bắt đầu</label><input type="date" id="vcStart"></div>
+      </div>
+      <div class="board">
+        <div class="k" id="vcPhase">Giai đoạn</div>
+        <div class="big" id="vcBig">Ngày 1 / 90</div>
+        <div class="sub" id="vcSub"></div>
+        <div class="meter"><i id="vcBarA" style="width:0;background:#6fae84"></i><i id="vcBarR" style="width:0;background:#7fb3c2"></i></div>
+        <div class="three">
+          <div><span>Bắt đầu nghỉ</span><strong id="vcRest">--</strong></div>
+          <div><span>Chu kỳ 2</span><strong id="vcC2">--</strong></div>
+          <div><span>Đếm ngược</span><strong id="vcCount">--</strong></div>
+        </div>
+        <div class="acts hidden" id="vcNewWrap"><button class="btn gold" id="vcNew">Bắt đầu chu kỳ 2 từ hôm nay</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="dayhead">
+        <div class="dnav">
+          <button class="btn soft" id="vcPrev" aria-label="Ngày trước">‹</button>
+          <div><h3 id="vcTitle" style="margin:0">Hôm nay</h3><div style="font-size:13px;color:var(--muted)"><span id="vcDate"></span> <span class="badge" id="vcBadge"></span></div></div>
+          <button class="btn soft" id="vcNext" aria-label="Ngày sau">›</button>
+        </div>
+        <div class="acts" style="margin:0"><button class="btn soft sm hidden" id="vcToday">Về hôm nay</button><button class="btn sm" id="vcAll">Tick đã uống đủ</button></div>
+      </div>
+      <div class="notice hidden" id="vcNotice">Ngày này thuộc giai đoạn nghỉ 30 ngày, không cần uống.</div>
+      <div class="dose noon">
+        <h5>Danh sách viên đang sử dụng</h5>
+        <p>Lịch uống được thiết lập riêng cho từng loại. Dầu cá vẫn nằm trong danh sách ở trạng thái <b>chưa bắt đầu uống</b>; Yul có thể nhập giá hộp và số viên/hộp trước khi sử dụng.</p>
+        <div id="supplementChecklist"></div>
+      </div>
+      <div class="dose night">
+        <h5>＋ Thêm loại đang uống</h5>
+        <div class="ef">
+          <div><label for="newSupName">Tên thuốc / vi chất</label><input id="newSupName" placeholder="Ví dụ: Vitamin D3"></div>
+          <div><label for="newSupDose">Số viên mỗi lần</label><input id="newSupDose" type="number" min="1" value="1"></div>
+          <div><label for="newSupPrice">Giá mỗi viên (₫)</label><input id="newSupPrice" type="number" min="0" placeholder="0"></div>
+          <div><label for="newSupStart">Ngày bắt đầu</label><input id="newSupStart" type="date" value="2026-12-15"></div>
+          <div><label for="newSupEvery">Chu kỳ uống (mỗi X ngày)</label><input id="newSupEvery" type="number" min="1" value="1"></div>
+          <div><label for="newSupStock">Số viên tồn kho</label><input id="newSupStock" type="number" min="0" value="0"></div>
+        </div>
+        <div class="acts"><button class="btn gold" id="addSupplement">Thêm vào danh sách</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Lịch 120 ngày</h3>
+      <div class="legend"><span><i style="background:var(--green2)"></i>Đủ các loại đến lịch</span><span><i style="background:#e3b65c"></i>Uống thiếu</span><span><i style="background:#f6dcd4;border:1px solid #e2917f"></i>Quên</span><span><i style="background:#e4efec;border:1px solid #b3cfc8"></i>Nghỉ</span></div>
+      <div class="ftabs" id="vcFilters">
+        <button data-f="all" class="on">Tất cả</button><button data-f="m1">Tháng 1</button><button data-f="m2">Tháng 2</button><button data-f="m3">Tháng 3</button><button data-f="rest">Kỳ nghỉ</button>
+      </div>
+      <div class="cal" id="vcCal"></div>
+    </div>
+
+    <div class="card">
+      <div class="dh"><h3>Tuân thủ, chi phí &amp; tồn kho</h3><div class="acts" style="margin:0"><button class="btn soft sm" id="vcInvBtn">Sửa tồn kho</button><button class="btn soft sm" id="vcBackupBtn">Sao lưu</button></div></div>
+      <div class="two">
+        <div><span>Tỷ lệ tuân thủ</span><strong id="vcAdh">0%</strong><span id="vcDays">0 ngày đủ · 0 ngày quên</span></div>
+        <div><span>Chi phí đã dùng</span><strong id="vcCost">0 ₫</strong><span>6.980 ₫ / ngày đủ</span></div>
+      </div>
+      <div id="vcInv"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal hidden" id="mInv"><div class="card">
+  <h3>Số viên khi bắt đầu</h3>
+  <p class="lead">Nhập số viên thực tế còn trong lọ tại ngày bắt đầu.</p>
+  <div id="inventoryInputs"></div>
+  <div class="acts"><button class="btn soft" data-close>Hủy</button><button class="btn" id="invSave">Lưu</button></div>
+</div></div>
+
+<div class="modal hidden" id="mBak"><div class="card">
+  <h3>Sao lưu &amp; khôi phục</h3>
+  <p class="lead">Mã này chứa dữ liệu của cả 5 mục. Sao chép để chuyển sang máy khác, hoặc dán mã vào rồi bấm Khôi phục.</p>
+  <textarea id="bakArea" rows="6"></textarea>
+  <div class="acts"><button class="btn soft" id="bakCopy">Sao chép mã</button><button class="btn" id="bakImport">Khôi phục</button></div>
+  <div class="acts"><button class="btn soft" data-close>Đóng</button><button class="btn del" id="bakReset">Xóa lịch vi chất</button></div>
+</div></div>
+
+<style>
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;width:min(92vw,380px);pointer-events:none}
+#toast div{background:var(--green);color:var(--cream);border:1px solid var(--gold);padding:10px 14px;border-radius:12px;font-size:14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:opacity .3s}
+#toast div.err{background:var(--red)}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(n)||0);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ymd(new Date());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const dmy=s=>{const[y,m,d]=s.split('-');return `${d}/${m}/${y}`};
+const dm=s=>{const[,m,d]=s.split('-');return `${d}/${m}`};
+const dateFmt=d=>d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+function toast(msg,err){const t=document.createElement('div');t.textContent=msg;if(err)t.className='err';$('toast').append(t);setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.remove(),300)},2400)}
+// Bấm hai lần để xác nhận xóa
+function twoTap(btn,fn,label){if(btn.dataset.arm){fn();return}btn.dataset.arm='1';btn.classList.add('arm');const old=btn.textContent;btn.textContent=label||'Bấm lần nữa';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.arm;btn.classList.remove('arm');btn.textContent=old}},3000)}
+
+/* ===== ĐIỀU HƯỚNG ===== */
+const views={'sac-xe':'charging','tiet-kiem':'savings','tai-san':'assets','no':'debts','vi-chat':'vichat'};
+function route(){const v=views[location.hash.slice(1)]||'charging';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  document.querySelectorAll('.bgs div').forEach(b=>b.classList.toggle('on',b.classList.contains('bg-'+v)));
+  const on=document.querySelector('.tabs a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+  if(v==='assets')renderAssets();
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ===== DASHBOARD (sạc xe, tiết kiệm, tài sản, nợ) ===== */
+const KEY='yul-little-dashboard-v2';
+let db={profiles:[],savings:[],owe:[],owed:[],assets:{cash:0,goldChi:0,goldPrice:0,lent:0}},activeId='';
+const x=read(KEY);if(x)db={...db,...x,assets:{...db.assets,...(x.assets||{})}};
+const save=()=>write(KEY,db);
+const uid=p=>p+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
+function addMonths(date,months){const d=new Date(date+'T12:00:00'),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+months);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d}
+
+// Sạc xe
+function renderProfiles(){
+  $('profileSelect').innerHTML='<option value="">Chọn hồ sơ xe</option>'+db.profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.rate)}%/giờ</option>`).join('');
+  $('profileSelect').value=activeId;
+  $('profileList').innerHTML=db.profiles.length?db.profiles.map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><small>${esc(p.rate)}% pin/giờ</small></div><div class="acts"><button class="btn soft sm" data-use="${esc(p.id)}">${p.id===activeId?'Đang chọn':'Chọn'}</button><button class="btn del" data-delp="${esc(p.id)}">Xóa</button></div></div>`).join(''):'<div class="empty">Chưa có hồ sơ xe nào.</div>'}
+function selectProfile(i){const p=db.profiles.find(x=>x.id===i);activeId=p?i:'';if(p){$('vehicleName').value=p.name;$('chargeRate').value=p.rate}renderProfiles()}
+$('profileSelect').onchange=e=>selectProfile(e.target.value);
+$('profileList').onclick=e=>{const u=e.target.closest('[data-use]'),d=e.target.closest('[data-delp]');
+  if(u)selectProfile(u.dataset.use);
+  if(d)twoTap(d,()=>{db.profiles=db.profiles.filter(x=>x.id!==d.dataset.delp);if(activeId===d.dataset.delp)activeId='';save();renderProfiles()},'Xóa thật?')};
+$('saveProfile').onclick=()=>{const name=$('vehicleName').value.trim(),rate=num('chargeRate');if(!name||rate<=0)return toast('Nhập tên xe và tốc độ sạc lớn hơn 0 nhé.',1);
+  let p=db.profiles.find(x=>x.id===activeId);if(p){p.name=name;p.rate=rate}else{p={id:uid('EV'),name,rate};db.profiles.push(p);activeId=p.id}save();renderProfiles();toast('Đã lưu hồ sơ xe')};
+$('newProfile').onclick=()=>{activeId='';$('vehicleName').value='';$('chargeRate').value='';renderProfiles()};
+function setNow(){const d=new Date();$('startTime').value=`${ymd(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
+$('setNow').onclick=setNow;
+$('calculate').onclick=()=>{const p=db.profiles.find(x=>x.id===activeId),start=Number($('startPercent').value),raw=$('startTime').value;
+  if(!p)return toast('Chọn hoặc lưu hồ sơ xe trước nhé.',1);
+  if(!Number.isFinite(start)||start<0||start>=100)return toast('Pin bắt đầu cần từ 0 đến dưới 100%.',1);
+  if(!raw)return toast('Nhập thời gian bắt đầu sạc nhé.',1);
+  const hrs=(100-start)/p.rate,finish=new Date(new Date(raw).getTime()+hrs*36e5),mins=Math.round(hrs*60);
+  $('finishTime').textContent=finish.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  $('finishDate').textContent='Đầy pin lúc này, ngày '+dateFmt(finish);
+  $('duration').textContent=Math.floor(mins/60)+' giờ '+mins%60+' phút';$('remaining').textContent=(100-start)+'%';$('rateText').textContent=p.rate+'%/giờ';
+  $('fill').style.width=start+'%';$('progressText').textContent=start+'% → 100%';$('chargeStatus').textContent=p.name+' · đã tính xong'};
+
+// Tiết kiệm
+function savingTotals(){let pr=0,it=0;db.savings.forEach(s=>{const p=Number(s.amount);pr+=p;it+=p*Number(s.rate)/100*Number(s.term)/12});return{pr,it}}
+function renderSavings(){
+  $('savingList').innerHTML=db.savings.length?db.savings.map(s=>{const p=Number(s.amount),i=p*Number(s.rate)/100*Number(s.term)/12;
+    return `<div class="item"><div><strong>${esc(s.name)}</strong><small>${money(p)} · ${esc(s.rate)}%/năm · ${esc(s.term)} tháng · Mở ${dateFmt(new Date(s.date+'T12:00:00'))} · Đáo hạn ${dateFmt(addMonths(s.date,Number(s.term)))} · Lãi ${money(i)}</small></div><button class="btn del" data-dels="${esc(s.id)}">Xóa</button></div>`}).join(''):'<div class="empty">Chưa có sổ tiết kiệm nào.</div>';
+  const{pr,it}=savingTotals();$('savingPrincipal').textContent=money(pr);$('savingInterest').textContent=money(it);$('savingMaturity').textContent=money(pr+it);$('savingCount').textContent=db.savings.length}
+$('savingList').onclick=e=>{const d=e.target.closest('[data-dels]');if(d)twoTap(d,()=>{db.savings=db.savings.filter(x=>x.id!==d.dataset.dels);save();renderSavings()},'Xóa thật?')};
+$('addSaving').onclick=()=>{const name=$('savingName').value.trim(),amount=num('savingAmount'),rate=num('savingRate'),date=$('savingDate').value,term=Number($('savingTerm').value);
+  if(!name||amount<=0||!date)return toast('Nhập tên sổ, số tiền và ngày mở sổ nhé.',1);
+  db.savings.push({id:uid('SV'),name,amount,rate,date,term});save();renderSavings();$('savingName').value='';$('savingAmount').value='';$('savingRate').value='';toast('Đã thêm sổ tiết kiệm')};
+
+// Tài sản
+const sum=(t,f)=>db[t].reduce((a,d)=>a+(Number(d[f])||0),0);
+function renderAssets(){
+  db.assets={cash:num('cashAssets'),goldChi:num('goldChi'),goldPrice:num('goldPrice'),lent:num('lentAssets')};save();
+  const a=db.assets,gold=a.goldChi*a.goldPrice,total=a.cash+gold+a.lent,debt=sum('owe','amount'),all=total+debt;
+  $('cashValue').textContent=money(a.cash);$('goldValue').textContent=money(gold);$('lentValue').textContent=money(a.lent);$('goldUnitValue').textContent=money(a.goldPrice);
+  $('totalAssets').textContent=money(total);$('assetDebt').textContent=money(debt);$('netWorth').textContent=money(total-debt);
+  const pa=all?total/all*100:100;$('ratioA').style.width=pa+'%';$('ratioD').style.width=(100-pa)+'%';
+  $('ratioText').textContent=`Tài sản ${pa.toFixed(1).replace('.',',')}% · Nợ ${(100-pa).toFixed(1).replace('.',',')}%`}
+['cashAssets','goldChi','goldPrice','lentAssets'].forEach(k=>$(k).addEventListener('input',renderAssets));
+$('pullSavings').onclick=()=>{$('cashAssets').value=savingTotals().pr;renderAssets();toast('Đã lấy tổng gốc các sổ tiết kiệm')};
+$('pullOwed').onclick=()=>{$('lentAssets').value=sum('owed','amount');renderAssets();toast('Đã lấy tổng các khoản người khác nợ Yul')};
+
+// Nợ
+function renderDebtType(t){
+  $(t+'List').innerHTML=db[t].length?db[t].map((d,i)=>`<div class="entry" data-id="${esc(d.id)}"><div class="dh"><strong>Khoản ${i+1}</strong><button class="btn del" data-deld="${esc(d.id)}">Xóa</button></div>
+    <div class="ef"><div><label>Tên khoản / người</label><input data-f="name" value="${esc(d.name)}" placeholder="Ví dụ: Vay bạn A"></div><div><label>Số tiền (₫)</label><input data-f="amount" type="number" min="0" step="any" value="${esc(d.amount)}"></div><div><label>Lãi / năm (%)</label><input data-f="rate" type="number" min="0" step="any" value="${esc(d.rate)}"></div></div>
+    <div class="note" data-yr>Lãi ước tính mỗi năm: ${money((Number(d.amount)||0)*(Number(d.rate)||0)/100)}</div></div>`).join(''):'<div class="empty">Chưa có khoản nào.</div>'}
+function renderDebtTotals(){
+  ['owe','owed'].forEach(t=>{$(t+'Principal').textContent=money(sum(t,'amount'));$(t+'Interest').textContent=money(db[t].reduce((a,d)=>a+(Number(d.amount)||0)*(Number(d.rate)||0)/100,0))});
+  const net=sum('owed','amount')-sum('owe','amount');$('netDebt').textContent=money(net);
+  $('netDebtNote').textContent=net>=0?'Số dương: người khác nợ Yul nhiều hơn số Yul đang nợ.':'Số âm: Yul đang nợ nhiều hơn số người khác nợ Yul.'}
+function renderDebts(){renderDebtType('owe');renderDebtType('owed');renderDebtTotals()}
+['owe','owed'].forEach(t=>{
+  $('add'+(t==='owe'?'Owe':'Owed')).onclick=()=>{db[t].push({id:uid(t),name:'',amount:0,rate:0});save();renderDebts()};
+  $(t+'List').addEventListener('input',e=>{const box=e.target.closest('.entry'),f=e.target.dataset.f;if(!box||!f)return;const d=db[t].find(x=>x.id===box.dataset.id);if(!d)return;
+    d[f]=f==='name'?e.target.value:Math.max(0,Number(e.target.value)||0);save();box.querySelector('[data-yr]').textContent='Lãi ước tính mỗi năm: '+money((Number(d.amount)||0)*(Number(d.rate)||0)/100);renderDebtTotals()});
+  $(t+'List').addEventListener('click',e=>{const b=e.target.closest('[data-deld]');if(b)twoTap(b,()=>{db[t]=db[t].filter(x=>x.id!==b.dataset.deld);save();renderDebts()},'Xóa thật?')})});
+
+/* ===== THEO DÕI THUỐC / VI CHẤT ===== */
+const VKEY='supplement_tracker_90_30_v2';
+const defaultMeds=[
+ {id:'multi',label:'Sports Research Multivitamin',dose:1,price:5000,startDate:'2026-12-15',interval:1,active:true,stock:180,note:'Bắt đầu từ 15/12/2026'},
+ {id:'mazzgin',label:'Mazzgin DHG (Magie + B6)',dose:2,price:540,startDate:'2026-12-15',interval:1,active:true,stock:100,note:'Bắt đầu từ 15/12/2026'},
+ {id:'zinc',label:'Kẽm',dose:1,price:510,startDate:'2026-12-17',interval:4,active:true,stock:100,note:'51.000 ₫ / hộp 100 viên · 1 viên mỗi 4 ngày'},
+ {id:'omega',label:'Dầu cá Omega-3 EPA & DHA',dose:1,price:0,packPrice:0,packCount:0,startDate:'2026-12-15',interval:1,active:false,stock:0,note:'Chưa bắt đầu uống · Chưa nhập giá và số viên/hộp'}
+];
+const vDefault=()=>({startDate:'2026-12-15',selectedDate:today(),calendarFilter:'all',meds:defaultMeds.map(x=>({...x})),logs:{}});
+let vs=vDefault();const vr=read(VKEY)||read('supplement_tracker_90_30_v1');
+if(vr){vs={...vs,...vr,meds:Array.isArray(vr.meds)?vr.meds.map(x=>({...x})):defaultMeds.map(x=>({...x})),logs:vr.logs||{}};
+ // Migrate legacy logs and supplement state while preserving existing daily ticks.
+ if(!Array.isArray(vr.meds)){vs.meds=defaultMeds.map(x=>({...x}));}}
+vs.selectedDate=today();
+const vSave=()=>write(VKEY,vs);
+const medDue=(m,date)=>m.active && date>=m.startDate && ((Math.round((parse(date)-parse(m.startDate))/86400000))%Math.max(1,Number(m.interval)||1)===0);
+const dueMeds=date=>vs.meds.filter(m=>medDue(m,date));
+const logFor=date=>vs.logs[date]||{};
+const doneCount=date=>dueMeds(date).filter(m=>!!logFor(date)[m.id]).length;
+const dueCount=date=>dueMeds(date).length;
+function vCycle(){
+ const s=vs.startDate,t=today(),day=diff(s,t)+1;
+ $('vcStart').value=s;$('vcRest').textContent=dmy(addDays(s,90));$('vcC2').textContent=dmy(addDays(s,120));
+ $('vcNewWrap').classList.toggle('hidden',day<=120);let A=0,R=0;
+ if(day<1){$('vcPhase').textContent='Chưa bắt đầu';$('vcBig').textContent=`Còn ${1-day} ngày`;$('vcSub').textContent='Bắt đầu: '+dmy(s);$('vcCount').textContent='Chưa chạy'}
+ else if(day<=90){$('vcPhase').textContent='Giai đoạn theo dõi';$('vcBig').textContent=`Ngày ${day} / 90`;$('vcSub').textContent='Lịch từng loại thuốc được tính theo ngày bắt đầu và chu kỳ riêng';$('vcCount').textContent=`Còn ${91-day} ngày trong giai đoạn`;A=day/90*75}
+ else if(day<=120){$('vcPhase').textContent='Giai đoạn nghỉ chu kỳ';$('vcBig').textContent=`Ngày ${day-90} / 30`;$('vcSub').textContent='Kiểm tra hướng dẫn của từng sản phẩm trước khi tiếp tục';$('vcCount').textContent=`Còn ${121-day} ngày`;A=75;R=(day-90)/30*25}
+ else{$('vcPhase').textContent='Đã qua 120 ngày';$('vcBig').textContent='Hoàn tất chu kỳ';$('vcSub').textContent='Lịch từng thuốc vẫn hiển thị theo cấu hình riêng';$('vcCount').textContent='Đã xong';A=75;R=25}
+ $('vcBarA').style.width=A+'%';$('vcBarR').style.width=R+'%';
+}
+function renderChecklist(){
+ const date=vs.selectedDate,wrap=$('supplementChecklist');
+ const active=vs.meds.filter(m=>m.active),due=dueMeds(date),log=logFor(date);
+ wrap.innerHTML=active.map(m=>{const scheduled=medDue(m,date),checked=!!log[m.id],status=scheduled?(checked?'Đã đánh dấu uống':'Đến lịch hôm nay'):'Không đến lịch hôm nay';
+  const packPrice=Number(m.packPrice)||0,packCount=Number(m.packCount)||0;
+  return `<div class="pill" style="opacity:${scheduled?1:.82}"><label style="display:flex;align-items:flex-start;gap:10px;margin:0"><input type="checkbox" data-medcheck="${esc(m.id)}" ${checked?'checked':''} ${scheduled?'':'disabled'}><span><b>${esc(m.label)} · ${esc(m.dose)} viên/lần</b><small>${esc(m.note||'')} · ${status}${m.interval>1?' · Mỗi '+m.interval+' ngày':''}</small><small>Bắt đầu: ${esc(dmy(m.startDate))} · ${m.active?'Đang theo dõi':'Chưa bắt đầu / tạm ngưng'}</small></span></label>
+  <div class="ef" style="margin-top:10px"><div><label>Giá hộp / lọ (₫)</label><input type="number" min="0" step="1" data-med-price="${esc(m.id)}" value="${packPrice||''}" placeholder="Nhập giá hộp"></div><div><label>Số viên / hộp</label><input type="number" min="0" step="1" data-med-count="${esc(m.id)}" value="${packCount||''}" placeholder="Nhập số viên"></div></div>
+  <small>Giá ước tính / viên: ${packCount>0?money(packPrice/packCount):'Chưa đủ thông tin'}</small></div>
+  <div class="acts" style="margin:4px 0 8px"><button class="btn soft sm" data-toggle-med="${esc(m.id)}">${m.active?'Tạm ngưng':'Bắt đầu uống'}</button><button class="btn del sm" data-remove-med="${esc(m.id)}">Xóa loại này</button></div>`}).join('') || '<div class="empty">Chưa có loại thuốc nào đang bật.</div>';
+ const inactive=vs.meds.filter(m=>!m.active);
+ if(inactive.length)wrap.innerHTML+=`<div class="note" style="margin-top:10px">Chưa sử dụng: ${inactive.map(m=>esc(m.label)).join(' · ')}</div>`;
+}
+function vDay(){
+ const sel=vs.selectedDate,t=today(),day=diff(vs.startDate,sel)+1;
+ $('vcTitle').textContent=sel===t?'Hôm nay':sel===addDays(t,-1)?'Hôm qua':sel===addDays(t,1)?'Ngày mai':dmy(sel);
+ $('vcToday').classList.toggle('hidden',sel===t);
+ $('vcDate').textContent=['Chủ Nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'][parse(sel).getDay()]+', '+dmy(sel);
+ const b=$('vcBadge');b.textContent=day<1?'Trước lịch':`Ngày ${day} của lịch`;
+ b.className='badge '+(day<1?'pre':'');
+ $('vcNotice').classList.add('hidden');
+ renderChecklist();
+ const due=dueCount(sel),done=doneCount(sel);
+ $('vcAll').textContent=due>0&&done===due?'Bỏ đánh dấu ngày này':'Tick đã uống đủ';
+}
+function vCal(){
+ const r={all:[0,119],m1:[0,29],m2:[30,59],m3:[60,89],rest:[90,119]}[vs.calendarFilter]||[0,119];
+ document.querySelectorAll('#vcFilters button').forEach(b=>b.classList.toggle('on',b.dataset.f===vs.calendarFilter));
+ const t=today();let h='';
+ for(let i=r[0];i<=r[1];i++){const d=addDays(vs.startDate,i),due=dueCount(d),c=doneCount(d),past=diff(d,t)>0;let cls='',st='—';
+  if(due===0){cls='rest';st='Không đến lịch'}else if(c===due){cls='full';st='✓'}else if(c>0){cls='part';st=c+'/'+due}else if(past){cls='miss';st='Quên'}else if(d===t)st='Hôm nay';
+  if(d===vs.selectedDate)cls+=' sel';else if(d===t)cls+=' today';
+  h+=`<button class="${cls}" data-d="${d}" aria-label="${dmy(d)}"><small>N${i+1}</small><b>${dm(d)}</b><em>${st}</em></button>`}
+ $('vcCal').innerHTML=h;
+}
+function renderInventory(){
+ $('inventoryInputs').innerHTML=vs.meds.map(m=>`<label>${esc(m.label)} (số viên)</label><input type="number" min="0" data-stock="${esc(m.id)}" value="${Number(m.stock)||0}">`).join('');
+ $('vcInv').innerHTML=vs.meds.map(m=>{let used=Object.values(vs.logs).reduce((a,l)=>a+(l&&l[m.id]?Number(m.dose)||1:0),0),init=Number(m.stock)||0,rem=Math.max(0,init-used),days=m.interval?Math.floor(rem/(Number(m.dose)||1)*m.interval):0,low=days<=10,pct=init?Math.min(100,Math.round(rem/init*100)):0;
+ return `<div class="inv"><div class="t"><b>${esc(m.label)}</b><span style="color:${low?'var(--red)':'inherit'}">${m.active?'Đang dùng':'Chưa bắt đầu'} · Còn khoảng ${rem} viên</span></div><div class="bar"><i style="width:${pct}%;background:${low?'var(--red)':'var(--green2)'}"></i></div></div>`}).join('');
+}
+function vStats(){
+ let cost=0,full=0,eligible=0,miss=0;
+ Object.entries(vs.logs).forEach(([date,l])=>{if(!l)return;vs.meds.forEach(m=>{if(l[m.id])cost+=(Number(m.dose)||1)*(Number(m.price)||0)});if(dueCount(date)>0&&doneCount(date)===dueCount(date))full++});
+ const t=today();let d=vs.startDate;for(let i=0;i<Math.max(0,Math.min(120,diff(d,t)+1));i++){const date=addDays(d,i),due=dueCount(date);if(due){eligible++;if(doneCount(date)===0&&date<t)miss++}}
+ $('vcAdh').textContent=(eligible?Math.round(full/eligible*100):0)+'%';$('vcDays').textContent=`${full} ngày đủ · ${miss} ngày quên`;$('vcCost').textContent=money(cost);renderInventory();
+}
+function vAll(){vCycle();vDay();vCal();vStats()}
+$('vcStart').onchange=e=>{if(!e.target.value)return;vs.startDate=e.target.value;vSave();vAll();toast('Đã cập nhật ngày bắt đầu chu kỳ')};
+$('vcPrev').onclick=()=>{vs.selectedDate=addDays(vs.selectedDate,-1);vDay();vCal()};
+$('vcNext').onclick=()=>{vs.selectedDate=addDays(vs.selectedDate,1);vDay();vCal()};
+$('vcToday').onclick=()=>{vs.selectedDate=today();vDay();vCal()};
+$('vcNew').onclick=()=>{vs.startDate=today();vs.selectedDate=today();vSave();vAll();toast('Đã bắt đầu chu kỳ mới từ hôm nay')};
+$('supplementChecklist').addEventListener('click',e=>{const t=e.target.closest('[data-toggle-med]'),r=e.target.closest('[data-remove-med]');if(t){const m=vs.meds.find(x=>x.id===t.dataset.toggleMed);if(m){m.active=!m.active;vSave();vAll()}}if(r){const m=vs.meds.find(x=>x.id===r.dataset.removeMed);if(m&&confirm('Xóa '+m.label+' khỏi danh sách?')){vs.meds=vs.meds.filter(x=>x.id!==m.id);Object.values(vs.logs).forEach(l=>{if(l)delete l[m.id]});vSave();vAll()}}});
+$('supplementChecklist').addEventListener('input',e=>{
+ const priceId=e.target.dataset.medPrice,countId=e.target.dataset.medCount;
+ if(!priceId&&!countId)return;
+ const m=vs.meds.find(x=>x.id===(priceId||countId));if(!m)return;
+ if(priceId)m.packPrice=Math.max(0,Number(e.target.value)||0);
+ if(countId)m.packCount=Math.max(0,parseInt(e.target.value,10)||0);
+ m.price=m.packCount>0?(Number(m.packPrice)||0)/m.packCount:0;
+ if(m.packCount>0)m.stock=Math.max(Number(m.stock)||0,m.packCount);
+ vSave();vStats();
+});
+$('supplementChecklist').addEventListener('change',e=>{const id=e.target.dataset.medcheck;if(!id)return;let l=vs.logs[vs.selectedDate]||{};if(e.target.checked)l[id]=true;else delete l[id];if(Object.keys(l).length)vs.logs[vs.selectedDate]=l;else delete vs.logs[vs.selectedDate];vSave();vDay();vCal();vStats()});
+$('vcAll').onclick=()=>{const date=vs.selectedDate,due=dueMeds(date),l={...logFor(date)};if(due.length&&doneCount(date)===due.length){due.forEach(m=>delete l[m.id]);toast('Đã bỏ đánh dấu ngày này')}else{due.forEach(m=>l[m.id]=true);toast('Đã đánh dấu hoàn thành các loại đến lịch hôm nay')}if(Object.keys(l).length)vs.logs[date]=l;else delete vs.logs[date];vSave();vAll()};
+$('vcFilters').onclick=e=>{const b=e.target.closest('[data-f]');if(b){vs.calendarFilter=b.dataset.f;vSave();vCal()}};
+$('vcCal').onclick=e=>{const b=e.target.closest('[data-d]');if(b){vs.selectedDate=b.dataset.d;vDay();vCal();$('vcTitle').scrollIntoView({behavior:'smooth',block:'center'})}};
+$('addSupplement').onclick=()=>{const label=$('newSupName').value.trim(),dose=Math.max(1,parseInt($('newSupDose').value,10)||1),price=Math.max(0,Number($('newSupPrice').value)||0),startDate=$('newSupStart').value||today(),interval=Math.max(1,parseInt($('newSupEvery').value,10)||1),stock=Math.max(0,parseInt($('newSupStock').value,10)||0);if(!label)return toast('Nhập tên thuốc / vi chất nhé.',1);vs.meds.push({id:'med-'+Date.now().toString(36),label,dose,price,packPrice:price*stock,packCount:stock,startDate,interval,active:true,stock,note:`Bắt đầu ${dmy(startDate)} · mỗi ${interval} ngày`});vSave();vAll();$('newSupName').value='';toast('Đã thêm '+label)};
+// Modal
+const modalOpen=id=>$(id).classList.remove('hidden'),close=id=>$(id).classList.add('hidden');
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))close(m.id)}));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>close(m.id))});
+$('vcInvBtn').onclick=()=>{renderInventory();modalOpen('mInv')};
+$('inventoryInputs').addEventListener('input',e=>{const id=e.target.dataset.stock;if(!id)return;const m=vs.meds.find(x=>x.id===id);if(m){m.stock=Math.max(0,Number(e.target.value)||0);vSave()}});
+$('invSave').onclick=()=>{document.querySelectorAll('[data-stock]').forEach(i=>{const m=vs.meds.find(x=>x.id===i.dataset.stock);if(m)m.stock=Math.max(0,Number(i.value)||0)});vSave();vStats();close('mInv');toast('Đã cập nhật tồn kho')};
+$('vcBackupBtn').onclick=()=>{$('bakArea').value=JSON.stringify({dashboard:db,vitamins:vs});modalOpen('mBak')};
+$('bakCopy').onclick=async()=>{const a=$('bakArea');try{await navigator.clipboard.writeText(a.value);toast('Đã sao chép mã dữ liệu')}catch(e){a.select();toast('Hãy bôi đen và sao chép thủ công',1)}};
+$('bakImport').onclick=()=>{try{const p=JSON.parse($('bakArea').value.trim());
+ if(p.dashboard){db={...db,...p.dashboard,assets:{...db.assets,...(p.dashboard.assets||{})}};save();fillAssets();renderProfiles();renderSavings();renderDebts();renderAssets()}
+ const v=p.vitamins||(p.startDate&&p.logs?p:null);if(v){vs={...vDefault(),...v,meds:Array.isArray(v.meds)?v.meds:defaultMeds.map(x=>({...x})),logs:v.logs||{},selectedDate:today()};vSave();vAll()}
+ if(!p.dashboard&&!v)throw 0;close('mBak');toast('Khôi phục dữ liệu thành công')}catch(e){toast('Mã dữ liệu không hợp lệ, kiểm tra lại nhé.',1)}};
+$('bakReset').onclick=e=>twoTap(e.currentTarget,()=>{vs=vDefault();vSave();vAll();close('mBak');toast('Đã khôi phục danh sách thuốc mặc định')},'Bấm lần nữa để đặt lại');
+
+/* ===== KHỞI CHẠY ===== */
+function fillAssets(){$('cashAssets').value=db.assets.cash;$('goldChi').value=db.assets.goldChi;$('goldPrice').value=db.assets.goldPrice;$('lentAssets').value=db.assets.lent}
+setNow();$('savingDate').value=today();
+fillAssets();renderProfiles();renderSavings();renderDebts();renderAssets();vAll();route();
+}
+</script>
+</body>
+</html>
